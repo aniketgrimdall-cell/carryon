@@ -16,7 +16,8 @@ function jpeg(data){
 }
 export async function generate(api,data){
   if(data?.consent!==true)fail(400,'Confirm adult consent first.')
-  const person=data.person==='sample'?await asset('assets/mira.jpg'):jpeg(data.person)
+  const portrait=data.person==='sample'?'mira':data.person==='elle'?'elle':null
+  const person=portrait?await asset('assets/'+portrait+'.jpg'):jpeg(data.person)
   const garment=Number.isInteger(data.garment)&&pieces[data.garment]?await asset(pieces[data.garment].img):jpeg(data.garment)
   const idempotencyKey=createHash('sha256').update('carryon-v1:'+person.length+':').update(person).update(garment).digest('hex')
   const upload=bytes=>api.images.upload(bytes,{contentType:'image/jpeg'})

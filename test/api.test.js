@@ -37,3 +37,14 @@ test('local static allowlist, disabled mode, origin checks',async t=>{
   assert.equal(r.status,status)
  }
 })
+
+test('each built-in portrait is used for its own Clothsy request',async()=>{
+ const {readFile}=await import('node:fs/promises')
+ const uploads=[],keys=[]
+ const api={images:{upload:async bytes=>{uploads.push(bytes);return {id:'img_'+uploads.length}}},
+  tryons:{create:async data=>{keys.push(data.idempotencyKey);return {id:'job'}},waitFor:async()=>({resultUrl:'https://example.org/a.jpg'})}}
+ for(const person of ['sample','elle'])await generate(api,{person,garment:0,consent:true})
+ assert.deepEqual(uploads[0],await readFile('public/assets/mira.jpg'))
+ assert.deepEqual(uploads[2],await readFile('public/assets/elle.jpg'))
+ assert.notEqual(keys[0],keys[1])
+})
