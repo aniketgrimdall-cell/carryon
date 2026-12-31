@@ -4,16 +4,37 @@ const dialog=$('dialog')
 const icon=(name,size=18)=>`<svg width="${size}" height="${size}" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const button=(act,body,cl='',label='')=>`<button type="button" class="${cl}" data-act="${act}" ${label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':''}>${body}</button>`
-const original='assets/mira.jpg'
+const models=[
+ {name:'Mira',id:'sample',portrait:'assets/mira.jpg',looks:'assets/look'},
+ {name:'Elle',id:'elle',portrait:'assets/elle.jpg',looks:'assets/elle-look'}
+]
+let model=0
 const repo='https://github.com/aniketgrimdall-cell/carryon'
 const pad=i=>String(i+1).padStart(2,'0')
 const grams=n=>n>=1000?+(n/1000).toFixed(3)+' kg':n+' g'
 let trip=initial(),items=[...pieces],index=0,screen='planner',live=false,person='',before=false,busy=false,proposal
-let results=new Map(),timer
+const sampleResults=models.map(()=>new Map())
+let results=sampleResults[model],timer
 try{
+ model=Number(localStorage.getItem('carryon-model')==='elle')
  const saved=JSON.parse(localStorage.getItem('carryon-v1'))
  if(saved?.days?.length&&saved.days.every(d=>pieces[d.piece]&&Object.hasOwn(events,d.event)))trip=saved
 }catch{}
+const requestedModel=new URLSearchParams(location.search).get('model')
+if(requestedModel==='elle'||requestedModel==='mira')model=Number(requestedModel==='elle')
+results=sampleResults[model]
+function selectModel(i){
+ model=i
+ person=''
+ results=sampleResults[i]
+ try{localStorage.setItem('carryon-model',models[i].name.toLowerCase())}catch{}
+ if(new URLSearchParams(location.search).has('model')){
+   const url=new URL(location.href)
+   url.searchParams.set('model',models[i].name.toLowerCase())
+   history.replaceState(null,'',url)
+ }
+ finish()
+}
 function save(){
  try{
   // Only built-in IDs persist. Uploaded images and their related plans stay in this tab.
@@ -42,6 +63,7 @@ function open(title,body,wide=false){
 }
 function render(){
  const {ids,weight}=total(),d=day(),p=current()
+ const {name,portrait:original,looks}=models[model]
  $('#count').textContent=ids.length
  $('#photo').innerHTML=`<img src="${person||original}" alt="">${person?'My photo':'Try on me'}`
  for(const tab of document.querySelectorAll('nav button')){
@@ -64,9 +86,13 @@ function render(){
  <div class="actions"><div>${icon('luggage',23)} <div><b>${ids.length} piece${ids.length===1?'':'s'} · ${grams(weight)}</b><small>${trip.days.length} days planned</small></div></div>
  ${button('optimize',icon('wand-sparkles',19)+' Pack lighter','primary')}</div>`
  if(results.has(p.id)&&Date.now()>=results.get(p.id).expires)results.delete(p.id)
- const result=results.get(p.id)?.url||(!person&&p.id<6?'assets/look'+p.id+'.jpg':'')
+ const result=results.get(p.id)?.url||(!person&&p.id<pieces.length?looks+p.id+'.jpg':'')
+ const switcher=person?'':`<div class="models" role="group" aria-label="Preview model">${models.map((m,i)=>
+   `<button data-act="model:${i}" aria-pressed="${i===model}" aria-label="Preview on ${m.name}"><span><img src="${m.portrait}" alt=""></span>${m.name}</button>`
+ ).join('')}</div>`
  const preview=`<aside class="preview">
- <img class="model" src="${before||!result?person||original:result}" alt="${before||!result?'Original photo':'AI-generated try-on of '+esc(p.name)}">
+ <img class="model" src="${before||!result?person||original:result}" alt="${before||!result?'Original photo':'AI-generated try-on of '+esc(p.name)}${person?'':' on '+name}">
+ ${switcher}
  <div class="topline"><span class="badge">${icon('sparkles',15)} ${before||!result?'Original photo':results.has(p.id)?'Live Clothsy AI':'Clothsy AI preview'}</span>
  <div>${result?button('before',icon('columns-2',17),'glass '+(before?'on':''),before?'Show try-on':'Show original'):''}${button('zoom',icon('expand',17),'glass','Expand photo')}</div></div>
  <div class="caption">
@@ -139,7 +165,7 @@ async function convert(file){
  return canvas.toDataURL('image/jpeg',.89)
 }
 function upload(isPhoto){
- if(isPhoto&&!live)return open('Try on your photo',`<p>Explore six saved Clothsy AI results on Mira, a synthetic adult model. This edition keeps your photos off the public site.</p><p>For a new try-on, run Carryon locally with a Clothsy key. Choose a front-facing photo, select a piece and confirm generation.</p><a class="primary" href="${repo}#live-try-ons" target="_blank" rel="noopener">Local setup ${icon('arrow-right')}</a>`)
+ if(isPhoto&&!live)return open('Try on your photo',`<p>Choose Mira or Elle in the preview to see six saved Clothsy AI looks on each synthetic adult model.</p><p>For a new try-on, run Carryon locally with a Clothsy key. Choose a front-facing photo, select a piece and confirm generation.</p><a class="primary" href="${repo}#live-try-ons" target="_blank" rel="noopener">Local setup ${icon('arrow-right')}</a>`)
  if(!isPhoto&&items.length===10)return open('Wardrobe full','<p>Use up to four personal garments in a tab. Reload to return to the six samples.</p>')
  open(isPhoto?'Your fitting photo':'Add a piece',`<form id="upload">
  <p>${isPhoto?'Use a clear front-facing photo of yourself, fully dressed. Adults only.':'Photograph one garment against a plain background. No people. Your piece and any plan using it last in this tab only.'}</p>
@@ -160,7 +186,7 @@ function upload(isPhoto){
    form.querySelector('button').disabled=true
    const img=await convert(form.querySelector('input').files[0])
    if(!form.isConnected||!dialog.open)return
-   if(isPhoto){person=img;results.clear()}
+   if(isPhoto){person=img;results=new Map()}
    else{
     const [min,max]=data.get('range').split(',').map(Number)
     items.push({id:items.length,name:data.get('name').trim()||'Custom garment',g:+data.get('weight'),tags:data.getAll('event'),min,max,img})
@@ -171,6 +197,7 @@ function upload(isPhoto){
  }
 }
 function consent(){
+ const original=models[model].portrait
  open('Generate a try-on',`<div class="pair compare"><img src="${person||original}" alt="Original"><img src="${current().img}" alt="Garment"></div>
  <p>Send these two images to Clothsy AI for one preview. A successful try-on costs one credit. Image IDs and result links last 24 hours. The real fit may differ.</p>
  <form id="generate"><label class="consent"><input type="checkbox" required>I consent to processing these images. I have permission to use them and the subject is an adult.</label>
@@ -182,7 +209,7 @@ function consent(){
   const p=current()
   dialog.innerHTML='<h2 id="title">Fitting your look…</h2><p role="status">Clothsy AI is working on your '+esc(p.name)+'. This can take a minute.</p><progress></progress>'
   try{
-   const res=await fetch('/api/try',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,person:person||'sample',garment:p.id<6?p.id:p.img})})
+   const res=await fetch('/api/try',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,person:person||models[model].id,garment:p.id<pieces.length?p.id:p.img})})
    const data=await res.json()
    if(!res.ok)throw Error(data.error)
    results.set(p.id,{url:data.url,expires:Date.now()+23*3600000})
@@ -208,6 +235,7 @@ function download(){
  a.download='Carryon-packing-list.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 const actions={
+ model:selectModel,
  close:()=>{dialog.close();dialog.replaceChildren()},
  planner:()=>{screen='planner';finish()},list:()=>{screen='list';finish()},
  edit,day:i=>{index=i;finish()},piece:choose,show:id=>{index=trip.days.findIndex(d=>d.piece===id);finish()},
@@ -215,11 +243,11 @@ const actions={
  lock:()=>{day().locked=!day().locked;finish()},before:()=>{before=!before;render()},
  optimize:showPlan,apply:()=>{trip.days=proposal;screen='list';finish();notify('Packing list updated')},
  zoom:()=>open(before?'Original':esc(current().name),`<img class="enlarged" alt="${esc($('.model').alt)}" src="${$('.model').src}"><p>${$('.credit').textContent}</p>${live&&!results.has(current().id)?button('try',icon('sparkles')+' Generate live try-on','primary full'):''}`,true),
- add:()=>upload(false),photo:()=>upload(true),try:consent,clear:()=>{person='';results.clear();finish()},
- export:download,reset:()=>{trip=initial();items=[...pieces];index=0;person='';results.clear();actions.planner()},
+ add:()=>upload(false),photo:()=>upload(true),try:consent,clear:()=>selectModel(model),
+ export:download,reset:()=>{trip=initial();items=[...pieces];index=0;screen='planner';sampleResults.forEach(map=>map.clear());selectModel(0)},
  help:()=>open('How Carryon works',`<h3>Plan one key piece per day</h3><p>Edit Lisbon to change your route, dates and expected temperatures. Pick a day, then a garment. Use the lock to keep a favorite.</p>
  <h3>Pack lighter</h3><p>Carryon finds the fewest pieces that cover your trip, then minimizes weight. Set activity tags, comfort ranges and weights when you add a piece. Sample values are estimates.</p>
- <h3>See it on</h3><p>${live?'Local Clothsy connection configured. Use Try on me to choose your photo.':'Saved preview edition. Use the local build for personal photos.'} All six sample looks are real Clothsy AI outputs on a fictional adult. Fit, color and drape may vary.</p>
+ <h3>See it on</h3><p>Choose Mira or Elle to see the same garment on either synthetic adult model. All twelve saved looks were generated by Clothsy AI. Fit, color and drape may vary.</p><p>${live?'Local Clothsy connection configured. Use Try on me to choose your photo.':'Saved preview edition. Use the local build for personal photos.'}</p>
  <p>Sample plans save in this browser. Uploaded photos, garments and live results disappear on reload.</p>
  <a href="${repo}" target="_blank" rel="noopener">Source and setup</a><hr>${button('confirm','Reset trip and clear my photos','link')}`),
  confirm:()=>open('Reset everything?',`<p>This restores Lisbon and clears your plan, checkmarks and personal photos in Carryon.</p>${button('reset','Reset to sample trip','primary')}`)
