@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:06,407
+Five days in Lisbon. Which pieces can stay home?
+
+2
+00:00:06,407 --> 00:00:12,992
+Enter the plans and expected temperature for each day.
+
+3
+00:00:12,992 --> 00:00:17,490
+Tap a day to see its look on Mira, a synthetic adult model.
+
+4
+00:00:17,490 --> 00:00:21,990
+These six saved previews came from Clothsy AI.
+
+5
+00:00:21,990 --> 00:00:27,874
+Compare the original photo with the virtual try-on.
+
+6
+00:00:27,874 --> 00:00:34,356
+Here is a fresh try-on in the local, key-enabled build.
+
+7
+00:00:34,356 --> 00:00:40,086
+Review both images and consent before sending them.
+
+8
+00:00:40,086 --> 00:00:44,090
+The server uploads both JPEGs and starts one Clothsy job.
+
+9
+00:00:44,090 --> 00:00:51,488
+The SDK polls for the result. The key stays on the server.
+
+10
+00:00:51,488 --> 00:00:55,287
+The dress is ready. Fit and drape can still differ in person.
+
+11
+00:00:55,287 --> 00:00:59,488
+Keep the dinner dress by pinning it to day four.
+
+12
+00:00:59,488 --> 00:01:06,425
+Pack lighter finds the fewest pieces that cover every day.
+
+13
+00:01:06,425 --> 00:01:10,154
+What changes if we let the dress go?
+
+14
+00:01:10,154 --> 00:01:15,941
+Three pieces, 660 grams. No consecutive repeats.
+
+15
+00:01:15,941 --> 00:01:21,692
+The checklist now shows exactly when to wear each piece.
+
+16
+00:01:21,692 --> 00:01:26,399
+Download the list for the road. Five days, 895 grams lighter.
+
+17
+00:01:26,399 --> 00:01:29,649
+Carryon  /  Styling & Wardrobe  /  Aniket Varshney

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Carryon · Travel wardrobe</title>
+<meta name="description" content="Plan a travel wardrobe, preview looks with Clothsy AI and pack the fewest pieces for your itinerary.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="./"><img src="assets/mark.svg" alt="">Carryon</a>
+<nav aria-label="Trip"><button data-act="planner" class="active">Trip planner</button><button data-act="list">Packing list <span id="count"></span></button></nav>
+<div class="tools"><button data-act="help" aria-label="How it works"></button><button data-act="photo" id="photo"></button></div>
+</div></header>
+<main id="app"></main>
+<dialog aria-labelledby="title"></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
