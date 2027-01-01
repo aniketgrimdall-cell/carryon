@@ -24,7 +24,7 @@ export function summary(days,items){
 }
 // State contains everything a suffix can depend on. Base-3 digits encode wear counts.
 export function optimize(days,items){
-  const options=days.map(d=>items.filter(p=>matches(p,d)&&(!d.locked||p.id===d.piece)))
+  const options=days.map(d=>items.filter(p=>!p.excluded&&matches(p,d)&&(!d.locked||p.id===d.piece)))
   const memo=new Map()
   function visit(day,used,last){
     if(day===days.length)return {cost:0,ids:[]}
@@ -45,4 +45,18 @@ export function optimize(days,items){
   }
   const solution=visit(0,0,-1)
   return solution?days.map((d,i)=>({...d,piece:solution.ids[i]})):null
+}
+
+// Force today's pick, then remove it from the whole bag. Preserve every other pin.
+export function comparePlans(days,items,index){
+ const id=days[index].piece
+ const plan=keep=>optimize(days.map((day,i)=>i===index?{...day,locked:keep}:day),
+   keep?items:items.filter(p=>p.id!==id))
+ const describe=schedule=>{
+  if(!schedule)return null
+  const piece=schedule[index].piece
+  return {...summary(schedule,items),schedule,piece,
+   wears:schedule.flatMap((day,i)=>day.piece===piece?[i+1]:[])}
+ }
+ return {keep:describe(plan(true)),skip:describe(plan(false))}
 }

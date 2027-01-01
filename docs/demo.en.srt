@@ -1,67 +1,115 @@
 1
-00:00:00,000 --> 00:00:06,407
-Five days in Lisbon. Which pieces can stay home?
+00:00:00,250 --> 00:00:02,980
+Five days in Lisbon. One small bag.
 
 2
-00:00:06,407 --> 00:00:12,992
-Enter the plans and expected temperature for each day.
+00:00:03,030 --> 00:00:06,000
+Do I have room for my favorite dress?
 
 3
-00:00:12,992 --> 00:00:17,490
-Tap a day to see its look on Mira, a synthetic adult model.
+00:00:06,050 --> 00:00:10,399
+Carryon helps me answer that before I leave.
 
 4
-00:00:17,490 --> 00:00:21,990
-These six saved previews came from Clothsy AI.
+00:00:10,450 --> 00:00:14,345
+I start with one key piece for each day,
 
 5
-00:00:21,990 --> 00:00:27,874
-Compare the original photo with the virtual try-on.
+00:00:14,395 --> 00:00:17,599
+from a cool city walk to dinner.
 
 6
-00:00:27,874 --> 00:00:34,356
-Here is a fresh try-on in the local, key-enabled build.
+00:00:17,650 --> 00:00:23,000
+I can change the plans and temperatures to match my trip.
 
 7
-00:00:34,356 --> 00:00:40,086
-Review both images and consent before sending them.
+00:00:23,050 --> 00:00:28,300
+Here’s the dress on Mira. And here’s the same dress on Elle.
 
 8
-00:00:40,086 --> 00:00:44,090
-The server uploads both JPEGs and starts one Clothsy job.
+00:00:28,350 --> 00:00:30,258
+Both are fictional adults.
 
 9
-00:00:44,090 --> 00:00:51,488
-The SDK polls for the result. The key stays on the server.
+00:00:30,308 --> 00:00:34,400
+These twelve saved previews were made with Clothsy AI.
 
 10
-00:00:51,488 --> 00:00:55,287
-The dress is ready. Fit and drape can still differ in person.
+00:00:34,450 --> 00:00:40,200
+I can compare the original to the preview, or generate a fresh one.
 
 11
-00:00:55,287 --> 00:00:59,488
-Keep the dinner dress by pinning it to day four.
+00:00:40,250 --> 00:00:44,800
+For this demo, I’ll use Elle and the dress.
 
 12
-00:00:59,488 --> 00:01:06,425
-Pack lighter finds the fewest pieces that cover every day.
+00:00:44,850 --> 00:00:50,000
+I check the two images and give permission to send them.
 
 13
-00:01:06,425 --> 00:01:10,154
-What changes if we let the dress go?
+00:00:50,050 --> 00:00:53,740
+The server uploads both photos and starts a try-on.
 
 14
-00:01:10,154 --> 00:01:15,941
-Three pieces, 660 grams. No consecutive repeats.
+00:00:53,790 --> 00:00:56,600
+Then it checks for the finished image.
 
 15
-00:01:15,941 --> 00:01:21,692
-The checklist now shows exactly when to wear each piece.
+00:00:56,650 --> 00:01:01,100
+A request key keeps a retry from spending another credit.
 
 16
-00:01:21,692 --> 00:01:26,399
-Download the list for the road. Five days, 895 grams lighter.
+00:01:01,150 --> 00:01:05,864
+Here’s the live result. It’s a style preview.
 
 17
-00:01:26,399 --> 00:01:29,649
-Carryon  /  Styling & Wardrobe  /  Aniket Varshney
+00:01:05,914 --> 00:01:08,300
+The real fit can vary.
+
+18
+00:01:08,350 --> 00:01:12,100
+Now, what changes if I keep this dress?
+
+19
+00:01:12,150 --> 00:01:15,928
+Carryon plans the trip twice. Once with my pick,
+
+20
+00:01:15,978 --> 00:01:18,800
+and once with the best alternative.
+
+21
+00:01:18,850 --> 00:01:22,000
+The dress works for the gallery, too.
+
+22
+00:01:22,050 --> 00:01:25,200
+The vest covers those same two days.
+
+23
+00:01:25,250 --> 00:01:30,800
+Keeping the dress adds just one hundred and thirty-five grams.
+
+24
+00:01:30,850 --> 00:01:35,800
+I’ll take the dress. I pin it, then tap Pack lighter.
+
+25
+00:01:35,850 --> 00:01:40,027
+The planner checks activities, temperatures and repeat wears.
+
+26
+00:01:40,077 --> 00:01:42,800
+No piece gets worn on consecutive days.
+
+27
+00:01:42,850 --> 00:01:46,503
+Three pieces, seven hundred and ninety-five grams.
+
+28
+00:01:46,553 --> 00:01:50,800
+That saves seven hundred and sixty grams in this example.
+
+29
+00:01:50,850 --> 00:01:56,550
+I can save the plan to my phone, and still wear my favorite dress.

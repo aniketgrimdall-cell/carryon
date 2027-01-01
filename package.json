@@ -1,6 +1,6 @@
 {
   "name": "carryon",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "A virtual travel wardrobe with exact capsule planning and Clothsy AI.",
   "scripts": {
     "test": "node --test",

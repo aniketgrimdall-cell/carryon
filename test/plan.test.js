@@ -37,3 +37,18 @@ test('planner agrees with exhaustive search on 250 generated trips',()=>{
   assert.equal(rank(optimize(days,pieces),days),exhaustive(days))
  }
 })
+
+test('the dress adds 135 g and serves the gallery and dinner',async()=>{
+ const {comparePlans}=await import('../public/planner.js')
+ const {days}=initial(),copy=structuredClone(days)
+ const {keep,skip}=comparePlans(days,pieces,3)
+ assert.equal(keep.weight-skip.weight,135)
+ assert.deepEqual(keep.wears,[2,4])
+ assert.deepEqual(skip.wears,[2,4])
+ assert.equal(skip.piece,5)
+ assert.equal(skip.ids.includes(3),false)
+ assert.deepEqual(days,copy)
+ days[1].piece=3;days[1].locked=true
+ assert.equal(comparePlans(days,pieces,3).skip,null)
+ assert.equal(comparePlans(days,pieces.map(p=>({...p,excluded:p.id===3})),3).keep,null)
+})
